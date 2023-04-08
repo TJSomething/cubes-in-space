@@ -114,15 +114,14 @@
     (case-try (. r :params "streamers[]")
       streamers (getAnime streamers 0)
       (200 _ listResp) (. (DecodeJson listResp) :meta :count)
-      animeCount (math.random 0 (- animeCount 1))
+      animeCount (GetRandomBytes 16)
+      randBytes (string.unpack "I8I8" randBytes)
+      (randInt1 randInt2) (math.randomseed randInt1 randInt2)
+      _ (math.random 0 (- animeCount 1))
       offset (getAnime streamers offset)
       (200 _ randomResp) (. (DecodeJson randomResp) :data 1 :attributes :slug)
       slug (fm.serveContent "random" {: slug})
       (catch
         (_) (fm.serveError 500)))))
-
-(let [randBytes (GetRandomBytes 16)
-      (randInt1 randInt2) (string.unpack "I8I8" randBytes)]
-  (math.randomseed randInt1 randInt2))
 
 (fm.run)
