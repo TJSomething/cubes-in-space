@@ -6,9 +6,6 @@ REDBEAN_VERSION=2.2
 REDBEAN_MODE=asan-
 REDBEAN_DL=https://redbean.dev/redbean-${REDBEAN_MODE}${REDBEAN_VERSION}.com
 
-ZIP=zip.com
-ZIP_DL=https://redbean.dev/zip.com
-
 FULLMOON_DL=https://raw.githubusercontent.com/pkulchenko/fullmoon/ec21400d166794f5887c22f0f9a122fcc320610d/fullmoon.lua
 FULLMOON=fullmoon.lua
 
@@ -58,24 +55,22 @@ deps/${FENNEL}:
 
 build/anime/anime-app.com: deps/${ZIP} deps/${FULLMOON} deps/${REDBEAN} deps/${FENNEL} src/anime/*.lua src/anime/*.fnl
 	mkdir -p build/anime/.lua
-	cp src/anime/app.lua build/anime/.init.lua && \
-		cp src/anime/app.fnl build/anime/.lua/app.fnl && \
-		cp deps/${REDBEAN} build/anime/anime-app.com && \
-		cp deps/${FULLMOON} build/anime/.lua/${FULLMOON} && \
-		cp deps/${FENNEL} build/anime/.lua/${FENNEL} && \
-		cd build/anime && \
-		sh ../../deps/${ZIP} -r anime-app.com .*.lua .lua
+	cp src/anime/app.lua build/anime/.init.lua 
+	cp -v src/anime/app.fnl build/anime/.lua/app.fnl 
+	cp -v deps/${REDBEAN} build/anime/anime-app.com 
+	cp -v deps/${FULLMOON} build/anime/.lua/${FULLMOON} 
+	cp -v deps/${FENNEL} build/anime/.lua/${FENNEL} 
+	cd build/anime; zip -r anime-app.com ./.*.lua ./.lua
 
 out/anime-app.com: build/anime/anime-app.com
 	mkdir -p out
 	cp build/anime/anime-app.com out/anime-app.com
 
-build/cubes/root-app.com: deps/${REDBEAN} deps/${ZIP}
+build/cubes/root-app.com: deps/${REDBEAN} deps/${ZIP} src/cubes/*
 	mkdir -p build/cubes
-	cp -r src/cubes/* build/cubes/ && \
-		cp deps/${REDBEAN} build/cubes/root-app.com && \
-		cd build/cubes && \
-		sh ../../deps/${ZIP} -r root-app.com ./*.js ./*.html ./*.ico
+	cp -r src/cubes/* build/cubes/ 
+	cp deps/${REDBEAN} build/cubes/root-app.com 
+	cd build/cubes; zip -r root-app.com ./*.js ./*.html ./*.ico
 
 out/root-app.com: build/cubes/root-app.com
 	mkdir -p out
