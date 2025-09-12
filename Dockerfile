@@ -5,8 +5,19 @@ USER root
 COPY haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg
 COPY out/anime-app.com /anime-app.com
 COPY out/root-app.com /root-app.com
+COPY out/gametime/ /gametime/
 COPY start-haproxy.sh /start-haproxy.sh
-RUN chmod +x /anime-app.com && \
+RUN apk add --upgrade --no-cache \
+        ca-certificates \
+        \
+        # .NET dependencies
+        krb5-libs \
+        libgcc \
+        libintl \
+        libssl3 \
+        libstdc++ \
+        zlib && \
+  chmod +x /anime-app.com && \
   chmod +x /root-app.com && \
   chmod +x /start-haproxy.sh && \
   sh /anime-app.com --assimilate && \

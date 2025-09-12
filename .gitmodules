@@ -1,0 +1,3 @@
+[submodule "GameTime"]
+	path = GameTime
+	url = git@github.com:TJSomething/GameTime.git

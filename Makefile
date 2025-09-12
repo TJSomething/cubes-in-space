@@ -20,7 +20,7 @@ all: download build
 
 download: deps/${REDBEAN} deps/${ZIP}
 
-build: out/anime-app.com out/root-app.com
+build: out/anime-app.com out/root-app.com out/gametime/GameTime
 
 deploy:
 	fly deploy
@@ -30,6 +30,7 @@ docker-test: build
 
 clean:
 	rm -rf out build deps
+	cd GameTime; dotnet clean
 
 deps/${REDBEAN}:
 	mkdir -p deps
@@ -75,3 +76,12 @@ build/cubes/root-app.com: deps/${REDBEAN} deps/${ZIP} src/cubes/*
 out/root-app.com: build/cubes/root-app.com
 	mkdir -p out
 	cp build/cubes/root-app.com out/root-app.com
+
+out/gametime/GameTime: GameTime/*
+	mkdir -p build
+	cd GameTime; \
+		dotnet publish ./GameTime.fsproj \
+			--configuration Release \
+			--runtime linux-musl-x64 \
+			-p:StaticLink=true \
+			--output ../out/gametime
