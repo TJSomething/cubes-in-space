@@ -11,6 +11,10 @@ processes = []
 [experimental]
   auto_rollback = true
 
+[mounts]
+  source = "cubes_storage"
+  destination = "data"
+
 [[services]]
   http_checks = []
   internal_port = 8080
