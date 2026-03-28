@@ -1,0 +1,3 @@
+type = scripted
+command = /bin/sh -c "echo \"nameserver 1.1.1.2\" >> /etc/resolv.conf"
+options: starts-on-console

@@ -1,0 +1,4 @@
+type = process
+env-file = /etc/dinit.d/gametime.env
+command = /gametime/GameTime
+options: shares-console
