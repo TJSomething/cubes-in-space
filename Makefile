@@ -1,4 +1,4 @@
-.PHONY: all clean build deploy docker-test
+.PHONY: all clean build deploy docker-test pull-submodules
 
 REDBEAN=redbean.com
 REDBEAN_VERSION=2.2
@@ -31,6 +31,9 @@ docker-test: build
 clean:
 	rm -rf out build deps
 	cd GameTime; dotnet clean
+
+pull-submodules:
+	git submodule foreach --recursive git pull
 
 deps/${REDBEAN}:
 	mkdir -p deps
