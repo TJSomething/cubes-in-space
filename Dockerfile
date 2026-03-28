@@ -9,6 +9,8 @@ COPY out/gametime/ /gametime/
 COPY start-haproxy.sh /start-haproxy.sh
 RUN apk add --upgrade --no-cache \
         ca-certificates \
+        # backups
+        sqlite \
         \
         # .NET dependencies
         krb5-libs \
