@@ -1,3 +1,0 @@
-type = process
-command = /anime-app.com -p 8082
-options: shares-console

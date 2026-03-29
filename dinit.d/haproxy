@@ -1,6 +1,5 @@
 type = process
 command = /usr/sbin/haproxy -f /usr/local/etc/haproxy/haproxy.cfg
 depends-on: root-app
-depends-on: anime-app
 depends-on: gametime-app
 options: shares-console

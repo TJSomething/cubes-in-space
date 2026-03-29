@@ -1,3 +1,4 @@
 type = process
-log-type = buffer
-command = /root-app.com -p 8081
+env-file = /etc/dinit.d/root-app.env
+command = /root-app
+options: shares-console

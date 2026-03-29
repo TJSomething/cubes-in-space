@@ -3,8 +3,7 @@ FROM alpine:3.23.3
 USER root
 
 COPY haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg
-COPY out/anime-app.com /anime-app.com
-COPY out/root-app.com /root-app.com
+COPY out/root-app/x86_64-unknown-linux-musl/release/cubes-in-space /root-app
 COPY out/gametime/ /gametime/
 COPY dinit.d/ /etc/dinit.d/
 RUN apk add --upgrade --no-cache \
@@ -21,10 +20,8 @@ RUN apk add --upgrade --no-cache \
         libssl3 \
         libstdc++ \
         zlib && \
-  chmod +x /anime-app.com && \
-  chmod +x /root-app.com && \
-  sh /anime-app.com --assimilate && \
-  sh /root-app.com --assimilate
+  chmod +x /root-app
 
-CMD ["/usr/sbin/dinit"]
+CMD ["/usr/sbin/dinit", "--container"]
+#CMD ["/bin/sh"]
 

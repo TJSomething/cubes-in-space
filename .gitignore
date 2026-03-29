@@ -4,5 +4,7 @@
 
 
 # Added by cargo
-
 /target
+
+/*.db
+/.env
