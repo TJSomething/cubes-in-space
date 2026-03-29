@@ -1,0 +1,35 @@
+{% extends "template.html" %}
+{% block title %}Anime Redirector{% endblock title %}
+{% block body %}
+<body>
+  <style>
+    html, body, iframe {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+  <script>
+    function spin() {
+      if (location.search) {
+        location.search = location.search.replace(/$|&cb=.*/, "&cb=" + Date.now().toString());
+      } else {
+        location.search = "cb=" + Date.now().toString();
+      }
+    }
+  </script>
+  <div class="p-centered my-2">
+    <button class="btn btn-primary" onclick="spin()">SPIN AGAIN</button>
+    <a class="btn" href="./">Change streams</a>
+  </div>
+  <iframe
+    width="100%"
+    scrolling="yes"
+    frameborder="0" 
+    name="{{ slug }}"
+    src="https://kitsu.io/anime/{{ slug }}"></iframe>
+</body>
+{% endblock body %}

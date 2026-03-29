@@ -1,0 +1,28 @@
+{% extends "template.html" %}
+{% block title %}Random Anime{% endblock title %}
+{% block body %}
+<body class="container grid-md mt-2">
+  <div class="columns">
+    <div class="col-12">
+      <h1>Random Anime</h1>
+      <h2>Pick your streaming sites</h2>
+      <form action="random">
+        <ul>
+        {% for service in stream_services %}
+          <li>
+            <label>
+              <input
+                type="checkbox"
+                name="streamers[]"
+                value="{{ service }}"
+              > {{ service }}
+            </label>
+          </li>
+        {% endfor %}
+        </ul>
+        <input type="submit" class="btn btn-primary" value="SPIN">
+      </form>
+    </div>
+  </div>
+</body>
+{% endblock body %}
