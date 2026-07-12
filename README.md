@@ -1,3 +1,16 @@
+This is the build for the container for https://cubesin.space/, hosted by
+[Fly.io](https://fly.io). As long as I keep the whole container under 256 MB of
+RAM, it's free. But that constitutes a challenge in itself.
+
+## Build
+
+Requirements:
+
+- [flyctl](https://fly.io/docs/flyctl/install/)
+- [Rust](https://rustup.rs/)
+- [dotnet](https://dotnet.microsoft.com/en-us/download)
+- [Make](https://en.wikipedia.org/wiki/Make_(software))
+
 Quick command to deploy:
 
 ```
@@ -5,9 +18,7 @@ fly status # ensures that you're logged in
 make clean && make pull-submodules && make build && make deploy
 ```
 
-This is the build for the container for https://cubesin.space/, hosted by
-[Fly.io](https://fly.io). As long as I keep the whole container under 256 MB of
-RAM, it's free. But that constitutes a challenge in itself.
+## Architecture
 
 The container uses [Dinit](https://davmac.org/projects/dinit/) to run
 [Haproxy](https://www.haproxy.org/) and a couple app servers. Those are both
