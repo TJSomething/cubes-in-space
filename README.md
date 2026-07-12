@@ -1,3 +1,10 @@
+Quick command to deploy:
+
+```
+fly status # ensures that you're logged in
+make clean && make pull-submodules && make build && make deploy
+```
+
 This is the build for the container for https://cubesin.space/, hosted by
 [Fly.io](https://fly.io). As long as I keep the whole container under 256 MB of
 RAM, it's free. But that constitutes a challenge in itself.
