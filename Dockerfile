@@ -1,4 +1,4 @@
-FROM alpine:3.23.5
+FROM alpine:3.23.6
 
 USER root
 
