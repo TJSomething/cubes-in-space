@@ -1,0 +1,3 @@
+type = process
+command = litestream replicate
+options: shares-console

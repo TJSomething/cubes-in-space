@@ -1,0 +1,7 @@
+dbs:
+  - path: /data/gametime.db
+    meta-path: /var/lib/litestream-gametime
+    replica:
+      url: "s3://cubesinspace-gametime?endpoint=s3.us-west-004.backblazeb2.com&region=auto"
+      access-key-id: ${AWS_ACCESS_KEY_ID}
+      secret-access-key: ${AWS_SECRET_ACCESS_KEY}
