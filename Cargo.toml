@@ -4,19 +4,19 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-anyhow = "1.0.102"
+anyhow = "1.0.105"
 include_dir = "0.7.4"
-rocket = "0.5.1"
-serde_json = "1.0.149"
+rocket = "0.5.4"
+serde_json = "1.0.157"
 
 [dependencies.rocket_dyn_templates]
-version = "0.2.0"
+version = "0.3.0"
 features = ["tera"]
 
 [dependencies.reqwest]
-version = "0.13.2"
+version = "0.13.5"
 features = ["json"]
 
 [dependencies.rand]
-version = "0.10.0"
+version = "0.10.5"
 features = ["thread_rng"]

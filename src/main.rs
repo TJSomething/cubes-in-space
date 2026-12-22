@@ -6,7 +6,7 @@ use include_dir::{include_dir, Dir};
 use std::include_str;
 use anyhow::Result;
 use reqwest::Url;
-use rocket_dyn_templates::{context, Template};
+use rocket_dyn_templates::{context, Template, Templating};
 use rand;
 use serde_json;
 
@@ -124,7 +124,7 @@ fn rocket() -> _ {
         .merge(("template_dir", "."));
 
     rocket::custom(figment)
-        .attach(Template::custom(|engines| {
+        .attach(Templating::init(|engines| {
             let mut templates = Vec::new();
             templates.push(("template.html", include_str!("anime/templates/template.html")));
             templates.push(("select.html", include_str!("anime/templates/select.html")));
