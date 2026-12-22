@@ -15,4 +15,4 @@ export ASPNETCORE_URLS=http://127.0.0.1:8083/
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 export ASPNETCORE_CONTENTROOT=/gametime
 export DOTNET_gcTrimCommitOnLowMemory=1
-exec /gametime/GameTime
+exec litestream replicate -exec /gametime/GameTime
