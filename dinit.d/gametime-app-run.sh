@@ -5,6 +5,7 @@ set -e
 export GAMETIME_PathBase=/gametime
 export GAMETIME_CacheSizeBytes=100000000
 export GAMETIME_BggRequestDelay=2000
+export GAMETIME_KeysPath=/data/gametime-keys
 
 if [ -d /data/ ]; then
   export GAMETIME_sqliteConnectionString="Data Source=/data/gametime.db;Foreign Keys=True"
