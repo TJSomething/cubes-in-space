@@ -13,7 +13,7 @@ processes = []
 
 [mounts]
   source = "cubes_storage"
-  destination = "data"
+  destination = "/data"
 
 [[services]]
   http_checks = []
